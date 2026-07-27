@@ -54,25 +54,31 @@ function App() {
   };
 
   const handleDelete = async (id) => {
-  try {
-    setError("");
-
-    await api.delete(`/applications/${id}`);
-
-    setApplications((previousApplications) =>
-      previousApplications.filter(
-        (application) => application._id !== id
-      )
+    const confirmed = window.confirm(
+      "Are you sure you want to delete this application?"
     );
 
-    showMessage("Application deleted successfully");
-  } catch (err) {
-    console.error(err);
-    setError("Unable to delete application");
+    if (!confirmed) {
+      return;
+    }
 
-    throw err;
-  }
-};
+    try {
+      setError("");
+
+      await api.delete(`/applications/${id}`);
+
+      setApplications((previousApplications) =>
+        previousApplications.filter(
+          (application) => application._id !== id
+        )
+      );
+
+      showMessage("Application deleted successfully");
+    } catch (err) {
+      console.error(err);
+      setError("Unable to delete application");
+    }
+  };
 
   const handleEdit = (application) => {
     setEditingApplication(application);
@@ -139,20 +145,11 @@ function App() {
         <Analytics applications={applications} />
 
         <div className="mb-6 grid gap-4 rounded-2xl bg-white p-5 shadow-sm md:grid-cols-3">
-          <SearchBar
-            search={search}
-            setSearch={setSearch}
-          />
+          <SearchBar search={search} setSearch={setSearch} />
 
-          <StatusFilter
-            status={status}
-            setStatus={setStatus}
-          />
+          <StatusFilter status={status} setStatus={setStatus} />
 
-          <SortDropdown
-            sortBy={sortBy}
-            setSortBy={setSortBy}
-          />
+          <SortDropdown sortBy={sortBy} setSortBy={setSortBy} />
         </div>
 
         <div className="grid gap-6 lg:grid-cols-[380px_1fr]">
