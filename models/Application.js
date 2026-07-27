@@ -5,13 +5,13 @@ const applicationSchema = new mongoose.Schema(
     companyName: {
       type: String,
       required: true,
-      trim: true
+      trim: true,
     },
 
     role: {
       type: String,
       required: true,
-      trim: true
+      trim: true,
     },
 
     status: {
@@ -21,28 +21,34 @@ const applicationSchema = new mongoose.Schema(
         "OA",
         "Interview",
         "Rejected",
-        "Selected"
+        "Selected",
       ],
-      default: "Applied"
+      default: "Applied",
+    },
+
+    priority: {
+      type: String,
+      enum: ["Low", "Medium", "High"],
+      default: "Medium",
     },
 
     applicationDate: {
       type: Date,
-      default: Date.now
+      default: Date.now,
     },
 
     jobLink: {
       type: String,
-      trim: true
+      trim: true,
     },
 
     notes: {
       type: String,
-      trim: true
-    }
+      trim: true,
+    },
   },
   {
-    timestamps: true
+    timestamps: true,
   }
 );
 
